@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Santiago 💚</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#071a14,#0d2e23,#134033);
+overflow:hidden;
+padding:20px;
+color:white;
+}
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+background-size:30px 30px;
+animation:moveBg 20s linear infinite;
+}
+
+@keyframes moveBg{
+0%{transform:translate(0,0);}
+100%{transform:translate(-120px,-120px);}
+}
+
+.card{
+position:relative;
+z-index:2;
+width:100%;
+max-width:460px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,0.12);
+padding:35px;
+border-radius:28px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.35);
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.small{
+font-size:14px;
+letter-spacing:2px;
+opacity:0.8;
+margin-bottom:10px;
+}
+
+h1{
+font-size:30px;
+margin-bottom:18px;
+}
+
+p{
+font-size:18px;
+line-height:1.7;
+margin-bottom:16px;
+color:#f1f5f9;
+}
+
+.highlight{
+color:#86efac;
+font-weight:bold;
+}
+
+button{
+border:none;
+padding:14px 22px;
+font-size:16px;
+border-radius:16px;
+cursor:pointer;
+margin:8px;
+transition:0.25s;
+font-weight:bold;
+}
+
+.yes{
+background:#86efac;
+color:#083344;
+}
+
+.yes:hover{
+transform:scale(1.08);
+}
+
+.no{
+background:#fecaca;
+color:#7f1d1d;
+position:relative;
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s infinite linear;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.8);}
+100%{transform:translateY(-120px) scale(1.2);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+<div class="small">MENSAJE IMPORTANTE ⚙️💚</div>
+
+<h1>Santiago...</h1>
+
+<p>
+Después de tantas vueltas, de tantos momentos y de todo lo que la vida acomodó,
+me di cuenta de algo muy simple:
+</p>
+
+<p class="highlight">
+contigo se siente bonito.
+</p>
+
+<p>
+Me gusta la tranquilidad que me das, la manera en que me cuidas,
+cómo apareces en mis días y cómo haces especiales hasta las cosas pequeñas.
+</p>
+
+<p>
+Y si algo tengo claro hoy, es que quiero seguir compartiendo todo eso contigo.
+</p>
+
+<p>
+Así que solo me falta hacerte una pregunta...
+</p>
+
+<h1>¿Quieres ser mi novio? ✨</h1>
+
+<button class="yes" onclick="acceptLove()">Sí, obvio 💚</button>
+<button class="no" onmouseover="runAway(this)">No 😅</button>
+
+</div>
+
+<script>
+function acceptLove(){
+document.getElementById("card").innerHTML = `
+<div class="small">ESTADO ACTUALIZADO ✅</div>
+<h1>Ahora eres mi novio 💚</h1>
+
+<p>
+Prometo cuidar lo bonito que estamos construyendo,
+hacerte sentir querido cada día
+y recordarte siempre lo especial que eres para mí.
+</p>
+
+<p>
+Gracias por seguir aquí.<br>
+Lo mejor de nosotros apenas comienza ✨
+</p>
+`;
+launchHearts();
+}
+
+function runAway(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*70+"%";
+}
+
+function launchHearts(){
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💚";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+}
+</script>
+
+</body>
+</html>
